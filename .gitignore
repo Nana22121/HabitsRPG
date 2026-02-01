@@ -1,0 +1,15 @@
+# Виртуальное окружение (самая тяжелая папка, у каждого своя)
+venv/
+.venv/
+env/
+
+*.sqlite3
+
+# Временные файлы Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Настройки VS Code / PyCharm
+.vscode/
+.idea/

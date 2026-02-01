@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Habit Hero</title>
+    <style>
+        .progress { height: 35px; border-radius: 20px; }
+        .progress-bar { font-weight: bold; font-size: 1.1rem; }
+    </style>
+</head>
+<body class="bg-dark text-light">
+    <div class="container mt-5">
+        <div class="card bg-secondary text-white p-4 shadow-lg mb-5">
+            <h1 class="display-4">Уровень {{ level }}</h1>
+            <div class="progress bg-dark">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-warning text-dark" 
+                     role="progressbar" style="width: 50%;">
+                     {{ temp_xp|floatformat:0 }} / {{ xp_needed }} XP до уровня {{ level|add:1 }}
+                </div>
+            </div>
+        </div>
+
+        <h2 class="mb-4">Ежедневные квесты</h2>
+        <div>
+            {% for habit in habits %}
+                <div>
+                    <div>
+                        <h5 class="mb-0">{{ habit.name }}</h5>
+                        <small>+{{ habit.xp_reward }} XP за выполнение</small>
+                    </div>
+                    
+                    {% if habit.id in today_completed %}
+                        <span>Выполнено ✅</span>
+                    {% else %}
+                        <a href="{% url 'complete_habit' habit.id %}">ВЫПОЛНИТЬ</a>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
